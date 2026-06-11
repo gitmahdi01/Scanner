@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function getUser() {
+      return request.auth != null ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data : null;
+    }
+
+    function isOwner() {
+      return request.auth != null && getUser() != null && getUser().role == 'owner';
+    }
+
+    function isSchoolAdmin(schoolId) {
+      return request.auth != null && getUser() != null && getUser().role == 'admin' && getUser().schoolId == schoolId;
+    }
+
+    function isSchoolUser(schoolId) {
+      return request.auth != null && getUser() != null && getUser().schoolId == schoolId;
+    }
+
+    match /schools/{schoolId} {
+      allow read: if isSchoolAdmin(schoolId) || isOwner();
+      allow create: if isOwner();
+      allow update, delete: if isOwner();
+    }
+
+    match /users/{userId} {
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /receipts/{receiptId} {
+      allow read: if request.auth != null && getUser() != null && resource.data.schoolId == getUser().schoolId;
+      allow create: if request.auth != null && getUser() != null && request.resource.data.schoolId == getUser().schoolId;
+      allow update: if request.auth != null && getUser() != null && request.resource.data.schoolId == getUser().schoolId;
+      allow delete: if isOwner() || isSchoolAdmin(request.resource.data.schoolId);
+    }
+  }
+}
