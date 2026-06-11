@@ -2,14 +2,14 @@ import 'dotenv/config';
 
 export default {
   expo: {
-    name: 'ReceiptsApp',
-    slug: 'receipts-app',
-    version: '0.1.0',
-    sdkVersion: '48.0.0',
-    orientation: 'portrait',
-    userInterfaceStyle: 'automatic',
-    assetBundlePatterns: ['**/*'],
-    platforms: ['ios', 'android', 'web'],
+    name: "ReceiptsApp",
+    slug: "receipts-app",
+    version: "0.1.0",
+    sdkVersion: "48.0.0",
+    orientation: "portrait",
+    userInterfaceStyle: "automatic",
+    assetBundlePatterns: ["**/*"],
+    platforms: ["ios", "android", "web"],
     extra: {
       firebaseApiKey: process.env.FIREBASE_API_KEY,
       firebaseAuthDomain: process.env.FIREBASE_AUTH_DOMAIN,
@@ -19,4 +19,4 @@ export default {
       firebaseAppId: process.env.FIREBASE_APP_ID,
     }
   }
-};
+};S
