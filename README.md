@@ -28,3 +28,6 @@ Phase 1 project scaffold for a React Native Expo + Firebase receipt management p
 - `EXPO_FIREBASE_MESSAGING_SENDER_ID`
 - `EXPO_FIREBASE_APP_ID`
 - `GOOGLE_CLOUD_VISION_API_KEY` (optional for OCR)
+
+
+<img width="818" height="550" alt="image" src="https://github.com/user-attachments/assets/cb40ec53-688e-4d67-86ef-e2bd19b13740" />
